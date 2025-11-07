@@ -1,0 +1,78 @@
+{% extends 'userLayout.html' %}
+{% block content %}
+
+<body style="background: linear-gradient(135deg, #8bf8ba, #bceaff);">
+    <div class="score-box">
+        <div class="confetti">
+            <script>
+                for (let i = 0; i < 40; i++) {
+                    const span = document.createElement('span');
+                    span.style.left = Math.random() * 100 + '%';
+                    span.style.animationDuration = 3 + Math.random() * 3 + 's';
+                    span.style.background = ['#32cd99', '#ffd700', '#1e90ff', '#ffa500'][Math.floor(Math.random() * 4)];
+                    document.querySelector('.confetti').appendChild(span);
+                }
+            </script>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <a href="/userScoreBoard?level=1"><button class="btn-outline-danger">Level 1</button></a>
+                </div>
+                <div class="col">
+                    <a href="/userScoreBoard?level=2"><button class="btn-outline-success">Level 2</button></a>
+                </div>
+                <div class="col">
+                    <a href="/userScoreBoard?level=3"><button class="btn-outline-primary">Level 3</button></a>
+                </div>
+            </div>
+        </div>
+        <h1 class="heading">🏏 Final Scorecard 🏆</h1>
+
+        <div class="match-details">
+            <p><strong>Level:</strong> {{level}}</p>
+            <p><strong>Date:</strong> 
+                <script>
+                    const d = new Date(Date.now());
+                    document.write(d.toDateString());
+                </script>
+            </p>
+            <p><strong>Total Participants:</strong> {{total}}</p>
+            <p><strong>Your Score:</strong> {{score}}</p>
+        </div>
+
+        <div class="podium">
+        {% if topRank %}
+         {% for t in topRank %}
+            {% if t[2]==1 %}
+             {% set bg = 'first' %}
+            {% elif t[2]==2 %}
+             {% set bg = 'second' %}
+            {% elif t[2]==3 %}
+             {% set bg = 'third' %}
+            {% endif %}
+            
+            <div class="winner {{bg}}">
+                <div class="medal">{{t[2]}}</div>
+                <div class="name">{{t[0]}}</div>
+                <div class="score">{{t[1]}}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+         <div class="alert alert-danger">
+            No Participants Available!!!
+         </div>
+        {% endif %} 
+        </div>
+        
+        <div class="score-buttons">
+            <a href="/userPlayQuiz" >🔁 Play Again</a >
+            <a href="/userDash">🏠 Go to Dashboard</a >
+        </div>
+
+        <div class="quote">
+            “It’s not just a quiz. It’s <strong>Cricket with Brains</strong>!” 🧠🏏
+        </div>
+    </div>
+
+    {% endblock %}

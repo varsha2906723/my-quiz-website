@@ -1,0 +1,48 @@
+{%extends 'userLayout.html' %}
+
+{% block content %}
+  <div class="container">
+    <h1 style="font-family:sans-serif;">User Signup</h1>
+    <div class="tagline-box">
+      <p style="font-size:smaller;margin-right: 10px;margin-top: 10px;">"Join the cricket fever and be the Virat of Cricket Quizzes! 👑🏏"</p>
+    </div>
+    {% with message = get_flashed_messages() %}
+    {% if message %}
+    {% for msg in message %}
+    <p class="alert alert-danger" style="font-family: sans-serif; font-size:smaller;">
+      {{msg}}
+    </p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% for r in record %}
+    <form action="/userUpdate" method="post">
+      <div class="form-row">
+        <div class="form-group" style="width: 48%; margin-right: 4%;">
+          <label>First Name</label>
+          <input type="text" name="firstName" value="{{r[0]}}" placeholder="First Name">
+        </div>
+        <div class="form-group" style="width: 48%;">
+          <label>Last Name</label>
+          <input type="text" name="lastName" value="{{r[1]}}" placeholder="Last Name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="width: 48%; margin-right: 4%;">
+          <label>Mobile Number</label>
+          <input type="text" name="mobile" value="{{r[2]}}" placeholder="Mobile Number">
+        </div>
+        
+      </div>
+
+      <div class="form-row">
+        <label for="">Email</label>
+        <p class="form-control">{{r[3]}}</p>
+      </div>
+
+      <button type="submit" class="signup-btn">Update Now</button>
+    </form>
+    {% endfor %}
+  </div>
+  {% endblock %}

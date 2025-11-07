@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Quiz Web App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background: url('./static/pictures/AI image.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    header {
+      background-color: rgba(29, 88, 106, 0.314);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      color: #00b6fe;
+      font-size: 1.9rem;
+      font-style: oblique;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.9rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ffffff;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #3300fe;
+    }
+
+    section {
+      padding:60px;
+      background-color: rgba(0, 0, 0, 0);
+      margin: 0 ;
+      max-width:900px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #00f2fe;
+    }
+    
+    .quiz .question {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz .option {
+      background-color: #33333300;
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .quiz .option:hover {
+      background-color: #444;
+    }
+
+    .quiz button {
+      margin-top: 1rem;
+      background: #00f2fe;
+      color: #000;
+      font-weight: bold;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .quiz button:hover {
+      background-color: #0c01d4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: rgba(0, 0, 0, 0.367);
+      color: #ccc;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Quiz Web App</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#characters">Characters</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#add question">Add Question</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+        <li><a href="#login">Login</a></li>
+        <li><a href="#signup">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About the AI Quiz</h2>
+    <section id="Ai quiz">
+  <h2>About the AI Quiz</h2>
+  
+  <p>
+    This web application is designed to test your fundamental knowledge in Artificial Intelligence. The quiz includes questions related to the history, applications, and technologies used in AI such as machine learning, neural networks, and robotics. It's a great tool for students, enthusiasts, and professionals to assess and enhance their understanding of AI concepts.
+  </p>
+</section>
+
+      
+
+  <section id="quiz" class="quiz">
+    <h2>AI Quiz</h2>
+    <div class="question" id="question">Loading question...</div>
+    <div class="option" onclick="selectOption(0)" id="opt0"></div>
+    <div class="option" onclick="selectOption(1)" id="opt1"></div>
+    <div class="option" onclick="selectOption(2)" id="opt2"></div>
+    <div class="option" onclick="selectOption(3)" id="opt3"></div>
+    <button onclick="submitQuiz()">Submit</button>
+    <p id="result"></p>
+  </section>
+
+  <footer>
+    &copy; 2025 AI Quiz App | Developed for Educational Purposes
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "Who is known as the father of Artificial Intelligence?",
+        options: ["Alan Turing", "John McCarthy", "Geoffrey Hinton", "Andrew Ng"],
+        correct: 1
+      },
+      {
+        question: "Which of the following is a type of AI?",
+        options: ["Narrow AI", "Wide AI", "Smart AI", "Clever AI"],
+        correct: 0
+      },
+      {
+        question: "Which language is most commonly used for AI?",
+        options: ["Python", "C", "Java", "HTML"],
+        correct: 0
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let selected = -1;
+
+    function loadQuestion() {
+      const q = quizData[current];
+      document.getElementById("question").textContent = q.question;
+      q.options.forEach((opt, i) => {
+        document.getElementById(`opt${i}`).textContent = opt;
+      });
+      selected = -1;
+    }
+
+    function selectOption(index) {
+      selected = index;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`opt${i}`).style.backgroundColor = i === index ? '#00f2fe' : '#333';
+        document.getElementById(`opt${i}`).style.color = i === index ? '#000' : '#fff';
+      }
+    }
+
+    function submitQuiz() {
+      if (selected === -1) {
+        alert("Please select an option.");
+        return;
+      }
+      if (selected === quizData[current].correct) score++;
+      current++;
+      if (current < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("result").textContent = `You scored ${score} out of ${quizData.length}!`;
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
